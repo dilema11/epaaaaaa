@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Invasión de Pythones!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1e1e24;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #306998;
+            box-shadow: 0px 0px 20px rgba(255, 234, 118, 0.3);
+        }
+
+        .python-emoji {
+            position: absolute;
+            font-size: 2rem;
+            pointer-events: none;
+            transition: transform 0.1s linear;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐍 ¡Cuidado, estás inundado de Pythones! 🐍</h1>
+
+    <script>
+        // Configuración de la animación
+        const numeroPythones = 30;
+        const pythones = [];
+        const emojis = ['🐍', '🐍', '🟢', '🟡']; // Puedes variar los estilos
+
+        for (let i = 0; i < numeroPythones; i++) {
+            const elemento = document.createElement('div');
+            elemento.classList.add('python-emoji');
+            elemento.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            document.body.appendChild(elemento);
+
+            pythones.push({
+                el: elemento,
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                velX: (Math.random() - 0.5) * 5,
+                velY: (Math.random() - 0.5) * 5,
+                rotacion: Math.random() * 360
+            });
+        }
+
+        function animar() {
+            pythones.forEach(p => {
+                p.x += p.velX;
+                p.y += p.velY;
+
+                // Rebotar en los bordes de la pantalla
+                if (p.x < 0 || p.x > window.innerWidth - 40) p.velX *= -1;
+                if (p.y < 0 || p.y > window.innerHeight - 40) p.velY *= -1;
+
+                // Aplicar posiciones y una rotación estilo serpiente
+                p.el.style.left = p.x + 'px';
+                p.el.style.top = p.y + 'px';
+                p.el.style.transform = `rotate(${p.rotacion + (p.x % 20)}deg)`;
+            });
+
+            requestAnimationFrame(animar);
+        }
+
+        // Ajustar el lienzo si se rota el celular o cambia la pantalla
+        window.addEventListener('resize', () => {
+            pythones.forEach(p => {
+                p.x = Math.random() * window.innerWidth;
+                p.y = Math.random() * window.innerHeight;
+            });
+        });
+
+        animar();
+    </script>
+</body>
+</html>
